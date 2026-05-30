@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blinkit Market Strategy & Business Model Case Study</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        blinkitYellow: '#F7EC13',
+                        blinkitBlack: '#000000',
+                        blinkitGreen: '#0C8346',
+                        brandDark: '#0D0F12',
+                        brandCardDark: '#161920',
+                        accentOrange: '#FF6B35',
+                        accentCyan: '#00F5FF',
+                        accentGreen: '#10B981',
+                        accentRed: '#EF4444'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #161920;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #252A34;
+            border-radius: 3px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #F7EC13;
+        }
+        .glass-panel {
+            background: rgba(22, 25, 32, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .hover-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hover-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -10px rgba(247, 236, 19, 0.15);
+            border-color: rgba(247, 236, 19, 0.3);
+        }
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background: white !important;
+                color: black !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-brandDark text-slate-100 font-sans antialiased min-h-screen selection:bg-blinkitYellow selection:text-blinkitBlack">
+
+    <header class="border-b border-white/5 sticky top-0 z-50 glass-panel">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="bg-blinkitYellow p-2 rounded-xl shadow-lg shadow-blinkitYellow/10 flex items-center justify-center">
+                    <i class="fa-solid fa-bolt text-blinkitBlack text-2xl animate-pulse"></i>
+                </div>
+                <div>
+                    <h1 class="font-black text-lg sm:text-xl tracking-tight text-white flex items-center gap-1.5">
+                        BLINKIT <span class="text-blinkitYellow text-xs px-2 py-0.5 bg-blinkitYellow/10 rounded border border-blinkitYellow/20 font-mono tracking-widest">ANALYSIS</span>
+                    </h1>
+                    <p class="text-[10px] text-slate-400 uppercase tracking-widest font-semibold">Quick-Commerce Market Strategy Case Study</p>
+                </div>
+            </div>
+            
+            <div class="hidden lg:flex items-center gap-2 bg-black/35 p-1 rounded-xl border border-white/5">
+                <button onclick="switchTab('overview')" class="tab-btn px-4 py-2 text-xs font-semibold rounded-lg bg-blinkitYellow text-blinkitBlack transition-all duration-200" id="btn-overview">Executive Summary</button>
+                <button onclick="switchTab('business-model')" class="tab-btn px-4 py-2 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition-all duration-200" id="btn-business-model">Business Model</button>
+                <button onclick="switchTab('marketing')" class="tab-btn px-4 py-2 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition-all duration-200" id="btn-marketing">Marketing Techniques</button>
+                <button onclick="switchTab('why-it-worked')" class="tab-btn px-4 py-2 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition-all duration-200" id="btn-why-it-worked">Why It Worked</button>
+                <button onclick="switchTab('simulator')" class="tab-btn px-4 py-2 text-xs font-semibold rounded-lg text-slate-400 hover:text-white transition-all duration-200" id="btn-simulator">Store Economics Sim</button>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button onclick="window.print()" class="no-print bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg border border-slate-700 flex items-center gap-1.5 transition-all">
+                    <i class="fa-solid fa-file-pdf"></i> <span class="hidden sm:inline">Export PDF</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="no-print lg:hidden fixed bottom-4 left-4 right-4 z-50 bg-brandCardDark/90 backdrop-blur-md rounded-2xl border border-white/5 p-2 shadow-2xl flex justify-between items-center">
+        <button onclick="switchTab('overview')" class="mobile-tab-btn flex flex-col items-center justify-center flex-1 py-1.5 text-blinkitYellow" id="m-btn-overview">
+            <i class="fa-solid fa-home text-sm mb-1"></i>
+            <span class="text-[9px] font-semibold tracking-wider">Overview</span>
+        </button>
+        <button onclick="switchTab('business-model')" class="mobile-tab-btn flex flex-col items-center justify-center flex-1 py-1.5 text-slate-400" id="m-btn-business-model">
+            <i class="fa-solid fa-network-wired text-sm mb-1"></i>
+            <span class="text-[9px] font-semibold tracking-wider">Model</span>
+        </button>
+        <button onclick="switchTab('marketing')" class="mobile-tab-btn flex flex-col items-center justify-center flex-1 py-1.5 text-slate-400" id="m-btn-marketing">
+            <i class="fa-solid fa-bullhorn text-sm mb-1"></i>
+            <span class="text-[9px] font-semibold tracking-wider">Marketing</span>
+        </button>
+        <button onclick="switchTab('why-it-worked')" class="mobile-tab-btn flex flex-col items-center justify-center flex-1 py-1.5 text-slate-400" id="m-btn-why-it-worked">
+            <i class="fa-solid fa-lightbulb text-sm mb-1"></i>
+            <span class="text-[9px] font-semibold tracking-wider">Lessons</span>
+        </button>
+        <button onclick="switchTab('simulator')" class="mobile-tab-btn flex flex-col items-center justify-center flex-1 py-1.5 text-slate-400" id="m-btn-simulator">
+            <i class="fa-solid fa-calculator text-sm mb-1"></i>
+            <span class="text-[9px] font-semibold tracking-wider">Sim</span>
+        </button>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-28 lg:pb-12">
+        
+        <!-- Welcome Toast Info Box -->
+        <div id="welcome-alert" class="no-print bg-blinkitYellow/10 border border-blinkitYellow/20 text-yellow-200 p-4 rounded-2xl mb-8 flex items-start justify-between gap-3 animate-pulse">
+            <div class="flex gap-3">
+                <div class="bg-blinkitYellow/20 p-2 rounded-xl text-blinkitYellow flex-shrink-0 mt-0.5">
+                    <i class="fa-solid fa-circle-info"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-sm text-white">Interactive Group Study Dashboard Enabled</h4>
+                    <p class="text-xs text-slate-300 mt-1 leading-relaxed">We have analyzed Blinkit's transition from <em>Grofers</em> (next-day delivery) to 10-minute quick-commerce. Use the <strong>Store Economics Sim</strong> tab to test the viability of a real-world dark store unit economics model!</p>
+                </div>
+            </div>
+            <button onclick="document.getElementById('welcome-alert').remove()" class="text-slate-400 hover:text-white transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- TAB VIEWS CONTAINER -->
+        <div id="dashboard-tab-container">
+            
+            <section id="tab-overview" class="tab-content block space-y-8">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="glass-panel p-5 rounded-2xl border-l-4 border-blinkitYellow relative overflow-hidden">
+                        <span class="absolute right-4 bottom-4 text-slate-800/10 text-5xl font-black font-sans"><i class="fa-solid fa-truck"></i></span>
+                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-widest">Delivery Target</p>
+                        <h3 class="text-xl sm:text-2xl font-black text-white mt-1">10 Minutes</h3>
+                        <p class="text-xs text-accentGreen mt-2 flex items-center gap-1"><i class="fa-solid fa-clock"></i> Hyper-local execution</p>
+                    </div>
+                    <div class="glass-panel p-5 rounded-2xl border-l-4 border-accentCyan relative overflow-hidden">
+                        <span class="absolute right-4 bottom-4 text-slate-800/10 text-5xl font-black font-sans"><i class="fa-solid fa-warehouse"></i></span>
+                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-widest">Infrastructure</p>
+                        <h3 class="text-xl sm:text-2xl font-black text-white mt-1">600+ Dark Stores</h3>
+                        <p class="text-xs text-accentGreen mt-2 flex items-center gap-1"><i class="fa-solid fa-arrow-up"></i> Urban micro-warehouses</p>
+                    </div>
+                    <div class="glass-panel p-5 rounded-2xl border-l-4 border-accentGreen relative overflow-hidden">
+                        <span class="absolute right-4 bottom-4 text-slate-800/10 text-5xl font-black font-sans"><i class="fa-solid fa-basket-shopping"></i></span>
+                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-widest">Daily Order Volume</p>
+                        <h3 class="text-xl sm:text-2xl font-black text-white mt-1">600K+ Orders</h3>
+                        <p class="text-xs text-slate-400 mt-2 flex items-center gap-1">Fastest growing Q-com layer</p>
+                    </div>
+                    <div class="glass-panel p-5 rounded-2xl border-l-4 border-accentOrange relative overflow-hidden">
+                        <span class="absolute right-4 bottom-4 text-slate-800/10 text-5xl font-black font-sans"><i class="fa-solid fa-shop"></i></span>
+                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-widest">Primary Competitors</p>
+                        <h3 class="text-xl sm:text-2xl font-black text-white mt-1">Zepto, Instamart</h3>
+                        <p class="text-xs text-accentOrange mt-2 flex items-center gap-1"><i class="fa-solid fa-triangle-exclamation"></i> Competitive oligopoly</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Case Study Introduction -->
+                    <div class="glass-panel p-6 sm:p-8 rounded-3xl lg:col-span-2 space-y-6">
+                        <div class="inline-flex items-center gap-2 bg-blinkitYellow/10 border border-blinkitYellow/20 px-3 py-1 rounded-full text-xs font-semibold text-blinkitYellow">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blinkitYellow animate-pulse"></span>
+                            The Quick-Commerce Phenomenon
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-white font-serif leading-tight">
+                            The Blinkit Strategy: Redefining Instant Convenience
+                        </h2>
+                        <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+                            The landscape of Indian grocery retail changed forever when <strong>Grofers</strong> rebranded to <strong>Blinkit</strong> in late 2021, shifting its business strategy entirely from next-day discount delivery to ultra-fast 10-minute "quick-commerce". 
+                        </p>
+                        <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+                            Under the umbrella of parent company <strong>Zomato</strong> (acquired in 2022), Blinkit has scaled its hyper-local strategy across major metros. By leveraging high-density micro-warehouses (dark stores) and sophisticated demand forecasting, Blinkit has altered consumer psychology: turning planned weekly grocery shopping into spontaneous, high-frequency, need-based impulse orders.
+                        </p>
+                        <div class="bg-black/35 p-5 rounded-2xl border border-white/5 space-y-3">
+                            <h4 class="font-bold text-sm text-blinkitYellow uppercase tracking-wider flex items-center gap-2">
+                                <i class="fa-solid fa-rocket text-xs"></i> Key Business Pillars:
+                            </h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-300">
+                                <div class="flex items-center gap-2 bg-brandDark/40 p-2 rounded-lg border border-white/5">
+                                    <i class="fa-solid fa-warehouse text-accentCyan"></i> Dark Store Micro-Density
+                                </div>
+                                <div class="flex items-center gap-2 bg-brandDark/40 p-2 rounded-lg border border-white/5">
+                                    <i class="fa-solid fa-pizza-slice text-accentGreen"></i> Non-Grocery High-Margin Mix
+                                </div>
+                                <div class="flex items-center gap-2 bg-brandDark/40 p-2 rounded-lg border border-white/5">
+                                    <i class="fa-solid fa-brain text-blinkitYellow"></i> Predictive AI Sourcing
+                                </div>
+                                <div class="flex items-center gap-2 bg-brandDark/40 p-2 rounded-lg border border-white/5">
+                                    <i class="fa-solid fa-bullhorn text-accentOrange"></i> Dynamic Moment Marketing
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Strategic SWOT Insights -->
+                    <div class="space-y-6">
+                        <div class="glass-panel p-6 rounded-3xl">
+                            <h3 class="font-black text-xl text-white mb-4 flex items-center gap-2">
+                                <i class="fa-solid fa-list-check text-blinkitYellow"></i> SWOT Rapid Overview
+                            </h3>
+                            <div class="space-y-3 text-xs">
+                                <div class="bg-green-500/10 border border-green-500/20 p-2.5 rounded-lg">
+                                    <span class="font-bold text-accentGreen uppercase block mb-0.5">Strengths</span>
+                                    Strong integration with Zomato infrastructure; top tier brand recall; optimized dark store network.
+                                </div>
+                                <div class="bg-red-500/10 border border-red-500/20 p-2.5 rounded-lg">
+                                    <span class="font-bold text-accentRed uppercase block mb-0.5">Weaknesses</span>
+                                    High real estate and operational cash burn; sensitivity to delivery partner churn; wafer-thin margins on bulk essentials.
+                                </div>
+                                <div class="bg-cyan-500/10 border border-cyan-500/20 p-2.5 rounded-lg">
+                                    <span class="font-bold text-accentCyan uppercase block mb-0.5">Opportunities</span>
+                                    Monetization of retail search ad real-estate; private-label brands expansion; high-margin non-grocery categories (electronics, cosmetics).
+                                </div>
+                                <div class="bg-orange-500/10 border border-orange-500/20 p-2.5 rounded-lg">
+                                    <span class="font-bold text-accentOrange uppercase block mb-0.5">Threats</span>
+                                    Fierce price wars with Zepto and Swiggy Instamart; local Kirana shop lobby regulatory pushbacks; delivery partner strikes.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-business-model" class="tab-content hidden space-y-8">
+                <div class="text-center max-w-xl mx-auto space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-widest text-blinkitYellow">Behind the 10-Minute Timer</span>
+                    <h2 class="text-3xl font-black text-white font-serif">Quick Commerce Business Model</h2>
+                    <p class="text-xs text-slate-400">Unlike traditional e-commerce, Blinkit operates on a hyper-local, inventory-led dark store distribution framework.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="glass-panel p-6 rounded-3xl hover-card space-y-4">
+                        <div class="w-12 h-12 bg-blinkitYellow/10 rounded-xl flex items-center justify-center text-blinkitYellow text-xl">
+                            <i class="fa-solid fa-store"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-white">Dark Store Network</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Blinkit establishes micro-fulfillment centers (dark stores) every 2-3 kilometers in target urban neighborhoods. Each store houses ~3,000 to 5,000 high-demand Stock Keeping Units (SKUs), specifically localized to matches neighborhood buying habits.
+                        </p>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-3xl hover-card space-y-4">
+                        <div class="w-12 h-12 bg-accentCyan/10 rounded-xl flex items-center justify-center text-accentCyan text-xl">
+                            <i class="fa-solid fa-diagram-project"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-white">Optimized Supply Chain</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Instead of relying on third-party warehouses, Blinkit runs an inventory-led model. Major goods are stored in large city-fringe mother distribution hubs and systematically deployed to individual dark stores in real-time using historical algorithms to prevent stock-outs.
+                        </p>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-3xl hover-card space-y-4">
+                        <div class="w-12 h-12 bg-accentGreen/10 rounded-xl flex items-center justify-center text-accentGreen text-xl">
+                            <i class="fa-solid fa-people-carry-box"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-white">The Pick & Pack Loop</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            When an order drops, store packers utilizing a dynamic, aisle-optimized sorting app pack the basket in under <strong>2 minutes</strong>. This leaves the delivery executive with 8 full minutes to safely complete the transit loop within a 1.5 km radius.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Dark Store Layout Infographic mockup -->
+                <div class="glass-panel p-6 rounded-3xl bg-gradient-to-r from-brandCardDark to-slate-900 border border-white/5">
+                    <h3 class="font-bold text-sm text-blinkitYellow uppercase tracking-wider mb-4 flex items-center gap-1.5">
+                        <i class="fa-solid fa-microchip"></i> Technology & Algorithmic Orchestration
+                    </h3>
+                    <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 text-xs text-slate-300">
+                        <div class="bg-black/30 p-4 rounded-xl border border-white/5 space-y-1">
+                            <h4 class="font-bold text-white flex items-center gap-1.5"><i class="fa-solid fa-circle-1 text-accentCyan"></i> Geo-Fencing Routing</h4>
+                            <p class="text-slate-400">Restricts order access strictly within a calculated dark store boundary, ensuring delivery runs never exceed 8 minutes on the road.</p>
+                        </div>
+                        <div class="bg-black/30 p-4 rounded-xl border border-white/5 space-y-1">
+                            <h4 class="font-bold text-white flex items-center gap-1.5"><i class="fa-solid fa-circle-2 text-accentCyan"></i> Predictive Stocking</h4>
+                            <p class="text-slate-400">Uses predictive demand matrices to forecast when milk, fresh produce, and party requirements spike (e.g., weekends vs weekdays).</p>
+                        </div>
+                        <div class="bg-black/30 p-4 rounded-xl border border-white/5 space-y-1">
+                            <h4 class="font-bold text-white flex items-center gap-1.5"><i class="fa-solid fa-circle-3 text-accentCyan"></i> Batching Algorithms</h4>
+                            <p class="text-slate-400">Automatically clusters multiple orders coming from the same apartment complex so a single driver can complete double drop-offs, slashing fuel cost.</p>
+                        </div>
+                        <div class="bg-black/30 p-4 rounded-xl border border-white/5 space-y-1">
+                            <h4 class="font-bold text-white flex items-center gap-1.5"><i class="fa-solid fa-circle-4 text-accentCyan"></i> Brands Ad Platform</h4>
+                            <p class="text-slate-400">Monetizes app real estate by charging FMCG brands (like Coke or Maggi) premium bid rates for primary banner search and organic shelf positions.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-marketing" class="tab-content hidden space-y-8">
+                <div class="text-center max-w-xl mx-auto space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-widest text-blinkitYellow">Virality & User Acquisition</span>
+                    <h2 class="text-3xl font-black text-white font-serif">Blinkit Marketing Playbook</h2>
+                    <p class="text-xs text-slate-400">How Blinkit converted quick commerce into an essential lifestyle reflex through smart, localized triggers.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Marketing Strategies detail -->
+                    <div class="space-y-6">
+                        <div class="glass-panel p-6 rounded-3xl space-y-4">
+                            <h3 class="font-bold text-lg text-white flex items-center gap-2">
+                                <span class="bg-blinkitYellow/10 text-blinkitYellow w-8 h-8 rounded-lg flex items-center justify-center"><i class="fa-solid fa-bullhorn text-xs"></i></span>
+                                1. Push Notification Humor & Moment Marketing
+                            </h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Blinkit specializes in highly contextual, personalized, and humorous push notifications sent at key physiological moments of the day (e.g., sending tea/coffee triggers at 7:30 AM, or party ice/snack alerts at 9:00 PM on Friday). They also piggyback instantly on pop-culture memes, cricket match developments, and shifting weather patterns (e.g., rain storms immediately triggering pakora/chai ingredient pushes).
+                            </p>
+                        </div>
+
+                        <div class="glass-panel p-6 rounded-3xl space-y-4">
+                            <h3 class="font-bold text-lg text-white flex items-center gap-2">
+                                <span class="bg-accentCyan/10 text-accentCyan w-8 h-8 rounded-lg flex items-center justify-center"><i class="fa-solid fa-route text-xs"></i></span>
+                                2. Disruptive Out-of-Home (OOH) Billboards
+                            </h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Their offline marketing focuses heavily on minimalist, bright yellow billboards placed at busy intersections and major residential societies. A famous campaign was the collaborative billboard with Zomato: <br>
+                                <span class="text-blinkitYellow font-bold block mt-2 text-center text-sm">"Doodh mangoge, doodh denge" (Zomato: Kheer mangoge, kheer denge)</span>
+                                This offline campaign went viral on social media, generating tens of millions of organic social media impressions without additional spending.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Visual Ad-Mock & Customer Journey -->
+                    <div class="glass-panel p-6 rounded-3xl flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <h3 class="font-bold text-lg text-white">How Trigger Marketing Influences Intent</h3>
+                            <p class="text-xs text-slate-400">Blinkit doesn't wait for intent; it creates the intent through precise contextual triggers.</p>
+                            
+                            <!-- Interactive Trigger Simulator Display -->
+                            <div class="bg-black/40 p-4 rounded-2xl border border-white/5 space-y-4">
+                                <p class="text-xs font-semibold text-slate-300">Select a trigger event to see Blinkit's adaptive marketing action:</p>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <button onclick="changeAd('morning')" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-[10px] font-bold rounded-lg transition" id="ad-btn-morning">Sudden Morning Rain</button>
+                                    <button onclick="changeAd('cricket')" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-[10px] font-bold rounded-lg transition" id="ad-btn-cricket">India Wins Match</button>
+                                    <button onclick="changeAd('night')" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-[10px] font-bold rounded-lg transition" id="ad-btn-night">Friday 10 PM Peak</button>
+                                </div>
+
+                                <div class="bg-brandDark p-4 rounded-xl border border-yellow-500/10 space-y-2">
+                                    <div class="flex items-center gap-1.5 text-xs text-blinkitYellow font-bold">
+                                        <i class="fa-solid fa-mobile-screen"></i> Notification Simulation:
+                                    </div>
+                                    <p id="ad-bubble-title" class="text-xs text-white font-bold">👉 Chai Time Emergency? ☕</p>
+                                    <p id="ad-bubble-body" class="text-[11px] text-slate-400 leading-relaxed">It's raining outside! Don't step out—we have hot tea leaves, fresh milk, and ginger arriving at your doorstep in exactly 9 minutes.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-blinkitGreen/10 border border-blinkitGreen/20 p-4 rounded-2xl mt-4">
+                            <h4 class="text-xs font-bold text-white flex items-center gap-1.5"><i class="fa-solid fa-piggy-bank text-blinkitYellow"></i> Customer Acquisition Cost (CAC) Efficiency</h4>
+                            <p class="text-[11px] text-slate-300 mt-1 leading-relaxed">
+                                Because Blinkit shares parent infrastructure with Zomato, it is able to run cross-promotions inside the main food delivery app, allowing them to acquire high-intent grocery buyers with near-zero external ad spend.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-why-it-worked" class="tab-content hidden space-y-8">
+                <div class="text-center max-w-xl mx-auto space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-widest text-blinkitYellow">Why It Worked & Lessons Learned</span>
+                    <h2 class="text-3xl font-black text-white font-serif">Strategic Performance & Takeaways</h2>
+                    <p class="text-xs text-slate-400">Analyzing the underlying growth forces and unit execution hurdles in the quick commerce revolution.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="glass-panel p-6 rounded-3xl space-y-4">
+                        <h3 class="font-extrabold text-base text-white border-l-4 border-blinkitYellow pl-3">Why The Strategy Succeeded</h3>
+                        <ul class="space-y-3 text-xs text-slate-300">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-accentGreen mt-0.5"></i>
+                                <span><strong>Urban Working Class Demographics:</strong> High-density, double-income nuclear households in tier-1 metro cities place a high monetary premium on time, making convenience fees negligible.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-accentGreen mt-0.5"></i>
+                                <span><strong>Category Diversification:</strong> Shifting beyond raw vegetables (low margin, high wastage) into high-margin cosmetics (partnering with L'Oreal/M.A.C) and electronics (delivering iPhones within 10 mins on launch day) boosted the average order value.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check text-accentGreen mt-0.5"></i>
+                                <span><strong>Real-time Route Dispatch:</strong> Linking dispatch algorithms directly to the Zomato delivery network guarantees seamless logistics without having to maintain expensive idle delivery partner pools during non-peak slots.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-3xl space-y-4">
+                        <h3 class="font-extrabold text-base text-white border-l-4 border-accentOrange pl-3">Critical Lessons Learned</h3>
+                        <ul class="space-y-3 text-xs text-slate-300">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-exclamation text-accentOrange mt-0.5"></i>
+                                <span><strong>Scale vs. Dense Micro-Markets:</strong> Launching randomly in multiple cities causes heavy losses. Survival requires focusing strictly on high-density pockets within tier-1 zones before trying to scale geographic footprints.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-exclamation text-accentOrange mt-0.5"></i>
+                                <span><strong>Dark Store Operational Bottlenecks:</strong> If picker execution or inventory synchronization lags by even 60 seconds, the 10-minute delivery target fails, sparking high customer churn. Precise real-time catalog syncing is mandatory.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-exclamation text-accentOrange mt-0.5"></i>
+                                <span><strong>The Gig Labor Challenge:</strong> Extreme reliance on delivery fleets leaves quick commerce highly vulnerable to regulatory updates on fair wages and insurance coverages, which could inflate operational costs.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Custom visual matrix of segment performance -->
+                <div class="glass-panel p-6 rounded-3xl space-y-4">
+                    <h4 class="font-bold text-white text-sm">Key Q-Commerce Operational Metrics</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                        <div class="bg-black/35 p-4 rounded-2xl border border-white/5">
+                            <p class="text-[10px] text-slate-400 uppercase tracking-wider">Breakeven Daily Orders (Per Store)</p>
+                            <h3 class="text-2xl font-black text-blinkitYellow mt-1">~550 - 600</h3>
+                            <p class="text-[10px] text-slate-400 mt-1">To cover dark store rent & staff salaries</p>
+                        </div>
+                        <div class="bg-black/35 p-4 rounded-2xl border border-white/5">
+                            <p class="text-[10px] text-slate-400 uppercase tracking-wider">Optimal Average Order Value (AOV)</p>
+                            <h3 class="text-2xl font-black text-accentCyan mt-1">₹450+</h3>
+                            <p class="text-[10px] text-slate-400 mt-1">Ensures positive contribution margin per run</p>
+                        </div>
+                        <div class="bg-black/35 p-4 rounded-2xl border border-white/5">
+                            <p class="text-[10px] text-slate-400 uppercase tracking-wider">Average Pack & Prep Time</p>
+                            <h3 class="text-2xl font-black text-accentGreen mt-1">&lt; 90 Seconds</h3>
+                            <p class="text-[10px] text-slate-400 mt-1">From order drop to delivery executive handoff</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tab-simulator" class="tab-content hidden space-y-8">
+                <div class="text-center max-w-xl mx-auto space-y-2">
+                    <span class="text-xs font-bold uppercase tracking-widest text-blinkitYellow">Interactive Case Evaluation</span>
+                    <h2 class="text-3xl font-black text-white font-serif">Dark Store Economics Simulator</h2>
+                    <p class="text-xs text-slate-400">Play the role of a Blinkit Regional Operations Manager. Adjust the core parameters of a single Dark Store to see how to drive it to unit profitability!</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Left: Control Sliders -->
+                    <div class="glass-panel p-6 rounded-3xl space-y-6 lg:col-span-1">
+                        <h3 class="font-extrabold text-sm text-blinkitYellow uppercase tracking-wider mb-4 border-b border-white/5 pb-2">Simulator Controls</h3>
+                        
+                        <!-- Control 1 -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-semibold">
+                                <span class="text-slate-300">Daily Orders (Per Store)</span>
+                                <span id="val-orders" class="text-accentCyan font-mono font-bold">600</span>
+                            </div>
+                            <input oninput="updateSim()" id="slider-orders" type="range" min="100" max="1500" step="50" value="600" 
+                                class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-accentCyan">
+                            <p class="text-[10px] text-slate-400">The daily transaction volume handled by a single urban micro-warehouse.</p>
+                        </div>
+
+                        <!-- Control 2 -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-semibold">
+                                <span class="text-slate-300">Average Order Value (AOV)</span>
+                                <span id="val-aov" class="text-accentGreen font-mono font-bold">₹450</span>
+                            </div>
+                            <input oninput="updateSim()" id="slider-aov" type="range" min="150" max="1000" step="25" value="450" 
+                                class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-accentGreen">
+                            <p class="text-[10px] text-slate-400">The average ticket size of consumer checkouts in rupees.</p>
+                        </div>
+
+                        <!-- Control 3 -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-semibold">
+                                <span class="text-slate-300">Product Gross Margin %</span>
+                                <span id="val-margin" class="text-yellow-400 font-mono font-bold">20%</span>
+                            </div>
+                            <input oninput="updateSim()" id="slider-margin" type="range" min="10" max="35" step="1" value="20" 
+                                class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-yellow-400">
+                            <p class="text-[10px] text-slate-400">Average wholesale markups. Higher non-grocery products boost this.</p>
+                        </div>
+
+                        <!-- Control 4 -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-semibold">
+                                <span class="text-slate-300">Fixed Monthly Store Cost</span>
+                                <span id="val-fixed-cost" class="text-accentOrange font-mono font-bold">₹2,50,000</span>
+                            </div>
+                            <input oninput="updateSim()" id="slider-fixed-cost" type="range" min="100000" max="500000" step="10000" value="250000" 
+                                class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-accentOrange">
+                            <p class="text-[10px] text-slate-400">Includes property lease, electricity, security, and store picker workforce.</p>
+                        </div>
+
+                        <!-- Restore Button -->
+                        <button onclick="resetSim()" class="w-full bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold py-2.5 rounded-xl border border-slate-700 transition">
+                            Reset to Actual Baseline
+                        </button>
+                    </div>
+
+                    <!-- Right: Dynamic Output Dash -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="bg-black/35 p-5 rounded-2xl border border-white/5 text-center">
+                                <p class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Store Monthly Revenue</p>
+                                <h3 id="proj-revenue" class="text-xl sm:text-2xl font-black text-accentCyan mt-1">₹81,00,000</h3>
+                                <p class="text-[10px] text-slate-400 mt-1">Gross sales generated</p>
+                            </div>
+                            <div class="bg-black/35 p-5 rounded-2xl border border-white/5 text-center">
+                                <p class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Gross Profit (Inventory Margin)</p>
+                                <h3 id="proj-gross" class="text-xl sm:text-2xl font-black text-accentGreen mt-1">₹16,20,000</h3>
+                                <p class="text-[10px] text-slate-400 mt-1">Product markups pool</p>
+                            </div>
+                            <div class="bg-black/35 p-5 rounded-2xl border border-white/5 text-center">
+                                <p class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Net Monthly Profit/Loss</p>
+                                <h3 id="proj-net-profit" class="text-xl sm:text-2xl font-black text-white mt-1">₹7,40,000</h3>
+                                <p id="proj-status-label" class="text-[10px] text-accentGreen mt-1"><i class="fa-solid fa-circle-check"></i> Profitable Dark Store</p>
+                            </div>
+                        </div>
+
+                        <!-- Real-time Strategy Scenario Feedback Box -->
+                        <div class="glass-panel p-6 rounded-3xl relative overflow-hidden bg-gradient-to-br from-brandCardDark to-slate-900 border border-white/5 space-y-4">
+                            <div class="flex items-center gap-2">
+                                <span class="flex h-2 w-2 relative" id="status-ping-container">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accentGreen opacity-75" id="status-ping-pulse"></span>
+                                    <span class="relative inline-flex rounded-full h-2 w-2 bg-accentGreen" id="status-ping-dot"></span>
+                                </span>
+                                <h4 class="font-bold text-xs text-white uppercase tracking-wider">Store Viability Assessment</h4>
+                            </div>
+                            <p id="scenario-narrative" class="text-xs text-slate-300 leading-relaxed">
+                                Loading dynamic scenario...
+                            </p>
+                            <div class="bg-black/40 p-4 rounded-xl border border-white/5 space-y-2">
+                                <p class="text-[11px] font-bold text-blinkitYellow flex items-center gap-1"><i class="fa-solid fa-lightbulb"></i> Actionable Recommendation for Presentation:</p>
+                                <p id="scenario-action" class="text-[11px] text-slate-400 leading-relaxed">
+                                    Loading dynamic recommendation...
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Footer block -->
+        <footer class="mt-12 pt-6 border-t border-white/5 text-center text-slate-500 text-xs no-print">
+            <p>© 2026 Blinkit Case Study Workgroup. Created for academic review & strategy analysis.</p>
+        </footer>
+
+    </main>
+
+    <script>
+        let currentTab = 'overview';
+
+        // Tab Switching Controller
+        function switchTab(tabId) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.add('hidden'));
+            
+            // Show target tab
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            // Deactivate all desktop tabs
+            const deskBtns = document.querySelectorAll('.tab-btn');
+            deskBtns.forEach(btn => {
+                btn.classList.remove('bg-blinkitYellow', 'text-blinkitBlack', 'shadow');
+                btn.classList.add('text-slate-400', 'hover:text-white');
+            });
+
+            // Activate target desktop tab
+            const activeDeskBtn = document.getElementById(`btn-${tabId}`);
+            if(activeDeskBtn) {
+                activeDeskBtn.classList.remove('text-slate-400', 'hover:text-white');
+                activeDeskBtn.classList.add('bg-blinkitYellow', 'text-blinkitBlack', 'shadow');
+            }
+
+            // Deactivate all mobile tabs
+            const mobBtns = document.querySelectorAll('.mobile-tab-btn');
+            mobBtns.forEach(btn => {
+                btn.classList.remove('text-blinkitYellow');
+                btn.classList.add('text-slate-400');
+            });
+
+            // Activate target mobile tab
+            const activeMobBtn = document.getElementById(`m-btn-${tabId}`);
+            if(activeMobBtn) {
+                activeMobBtn.classList.remove('text-slate-400');
+                activeMobBtn.classList.add('text-blinkitYellow');
+            }
+
+            currentTab = tabId;
+        }
+
+        // Adaptive Push Notification Mockup Switcher
+        function changeAd(type) {
+            const morningBtn = document.getElementById('ad-btn-morning');
+            const cricketBtn = document.getElementById('ad-btn-cricket');
+            const nightBtn = document.getElementById('ad-btn-night');
+
+            const bubbleTitle = document.getElementById('ad-bubble-title');
+            const bubbleBody = document.getElementById('ad-bubble-body');
+
+            // Reset button classes
+            [morningBtn, cricketBtn, nightBtn].forEach(btn => btn.className = btn.className.replace('bg-blinkitYellow text-blinkitBlack', 'bg-slate-800 text-slate-300'));
+
+            if (type === 'morning') {
+                morningBtn.className = morningBtn.className.replace('bg-slate-800 text-slate-300', 'bg-blinkitYellow text-blinkitBlack');
+                bubbleTitle.textContent = "👉 Chai Time Emergency? ☕";
+                bubbleBody.textContent = "It's pouring hard outside! Don't step out—we have fresh milk, loose tea, and ginger arriving at your doorstep in exactly 9 minutes.";
+            } else if (type === 'cricket') {
+                cricketBtn.className = cricketBtn.className.replace('bg-slate-800 text-slate-300', 'bg-blinkitYellow text-blinkitBlack');
+                bubbleTitle.textContent = "🏆 INDIA WINS! Time to Celebrate! 🎉";
+                bubbleBody.textContent = "What a match! Quick, get chilled cold drinks, potato chips, and party ice delivered before the presentation starts. On its way in 10 mins!";
+            } else if (type === 'night') {
+                nightBtn.className = nightBtn.className.replace('bg-slate-800 text-slate-300', 'bg-blinkitYellow text-blinkitBlack');
+                bubbleTitle.textContent = "🍿 Late Night Movie Cravings? 🍫";
+                bubbleBody.textContent = "Ran out of popcorn or sweet treats? Let us do the run. Open the app, checkout your favorites, and we will ring the bell in 8 mins.";
+            }
+        }
+
+        // Dynamic Dark Store Economics Simulator Calculations
+        function updateSim() {
+            // Read slider values
+            const dailyOrders = parseInt(document.getElementById('slider-orders').value);
+            const aov = parseInt(document.getElementById('slider-aov').value);
+            const grossMarginPercent = parseInt(document.getElementById('slider-margin').value);
+            const fixedMonthlyCost = parseInt(document.getElementById('slider-fixed-cost').value);
+
+            // Update labels in real-time
+            document.getElementById('val-orders').textContent = dailyOrders;
+            document.getElementById('val-aov').textContent = `₹${aov}`;
+            document.getElementById('val-margin').textContent = `${grossMarginPercent}%`;
+            document.getElementById('val-fixed-cost').textContent = `₹${fixedMonthlyCost.toLocaleString('en-IN')}`;
+
+            // Core Quick Commerce Unit Economics Formulas:
+            // 1. Monthly Revenue
+            const monthlyRevenue = dailyOrders * aov * 30;
+            
+            // 2. Gross Margin Generated
+            const grossProfit = monthlyRevenue * (grossMarginPercent / 100);
+
+            // 3. Variable logistics delivery payout
+            // Average cost to payout delivery partner is ₹35 per order.
+            // Blinkit recovers about ₹15 from the customer as variable handling/delivery fee.
+            // Net delivery variable burn per order = ₹35 - ₹15 = ₹20 per order.
+            const netDeliveryCostPerOrder = 20;
+            const monthlyDeliveryExpense = dailyOrders * netDeliveryCostPerOrder * 30;
+
+            // 4. Net Operating Profit/Loss
+            const netProfit = grossProfit - (fixedMonthlyCost + monthlyDeliveryExpense);
+
+            // Update indicators on UI
+            document.getElementById('proj-revenue').textContent = `₹${monthlyRevenue.toLocaleString('en-IN')}`;
+            document.getElementById('proj-gross').textContent = `₹${grossProfit.toLocaleString('en-IN')}`;
+            
+            const profitLabel = document.getElementById('proj-net-profit');
+            const statusLabel = document.getElementById('proj-status-label');
+            const pingContainer = document.getElementById('status-ping-container');
+            const pingPulse = document.getElementById('status-ping-pulse');
+            const pingDot = document.getElementById('status-ping-dot');
+
+            // Format profit or loss color
+            if (netProfit >= 0) {
+                profitLabel.textContent = `₹${netProfit.toLocaleString('en-IN')}`;
+                profitLabel.className = "text-xl sm:text-2xl font-black text-accentGreen mt-1";
+                statusLabel.innerHTML = `<i class="fa-solid fa-circle-check"></i> Profitable Dark Store`;
+                statusLabel.className = "text-[10px] text-accentGreen mt-1";
+                
+                // Set green ping indicator
+                pingPulse.className = "animate-ping absolute inline-flex h-full w-full rounded-full bg-accentGreen opacity-75";
+                pingDot.className = "relative inline-flex rounded-full h-2 w-2 bg-accentGreen";
+            } else {
+                profitLabel.textContent = `-₹${Math.abs(netProfit).toLocaleString('en-IN')}`;
+                profitLabel.className = "text-xl sm:text-2xl font-black text-accentRed mt-1";
+                statusLabel.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Loss-Making Store`;
+                statusLabel.className = "text-[10px] text-accentRed mt-1";
+
+                // Set red ping indicator
+                pingPulse.className = "animate-ping absolute inline-flex h-full w-full rounded-full bg-accentRed opacity-75";
+                pingDot.className = "relative inline-flex rounded-full h-2 w-2 bg-accentRed";
+            }
+
+            // Real-time strategic feedback narratives generator
+            const narrative = document.getElementById('scenario-narrative');
+            const action = document.getElementById('scenario-action');
+
+            if (netProfit < 0) {
+                narrative.innerHTML = `<strong>UNIT ECONOMICS ALERT:</strong> With a daily volume of <strong>${dailyOrders} orders</strong> and an Average Order Value of <strong>₹${aov}</strong>, this dark store is currently operating at a net loss of <strong>₹${Math.abs(netProfit).toLocaleString('en-IN')} per month</strong>. The gross product markup is failing to cover the heavy burden of fixed monthly operating leases (₹${fixedMonthlyCost.toLocaleString('en-IN')}) and net rider payouts.`;
+                action.textContent = "To reach profitability, do not try to expand territory! Instead, cross-sell high-margin beauty care products, introduce private labels to increase Gross Margin above 22%, and implement dynamic delivery surges during peak rainy periods to raise the AOV.";
+            } else if (netProfit > 0 && netProfit < 300000) {
+                narrative.innerHTML = `<strong>MARGIN VIABLE:</strong> Congratulations! This dark store is operational and yielding a modest profit of <strong>₹${netProfit.toLocaleString('en-IN')} per month</strong>. Sourcing high-demand categories is successfully offsetting fixed store rents. Batched route execution is keeping variable delivery payouts sustainable.`;
+                action.textContent = "Push local dark store app banners to nearby residential towers offering 10% cash-backs on order values above ₹600. This will further hike Average Ticket Size without altering fixed rent costs.";
+            } else {
+                narrative.innerHTML = `<strong>GOLD STANDARD OPERATION:</strong> Excellent execution! This dark store is performing at a high-density level, generating <strong>₹${netProfit.toLocaleString('en-IN')} net profit per month</strong>. High order density (${dailyOrders}/day) and premium AOV (₹${aov}) are driving fantastic operational efficiency, serving as a role-model case for the quick commerce industry.`;
+                action.textContent = "This micro-market is saturated and highly profitable. Replicate this exact geo-fenced playbook in the adjacent suburban pin-code immediately before competitors like Zepto capture customer mindshare.";
+            }
+        }
+
+        // Reset Simulator variables to baseline targets
+        function resetSim() {
+            document.getElementById('slider-orders').value = 600;
+            document.getElementById('slider-aov').value = 450;
+            document.getElementById('slider-margin').value = 20;
+            document.getElementById('slider-fixed-cost').value = 250000;
+            updateSim();
+        }
+
+        // On document load, configure defaults
+        window.onload = function() {
+            updateSim();
+        }
+    </script>
+</body>
+</html>
